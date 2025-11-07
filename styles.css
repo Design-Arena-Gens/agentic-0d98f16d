@@ -1,0 +1,125 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #e9f3ff;
+  --bg2: #f6fbff;
+  --primary: #6aa0ff;
+  --ink: #0b1220;
+}
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(180deg, var(--bg), var(--bg2));
+  color: var(--ink);
+  overflow: hidden;
+}
+#app { width: 100%; height: 100%; position: relative; }
+
+.hud {
+  position: absolute;
+  top: 16px; left: 16px; right: 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 10;
+}
+.title { font-weight: 600; letter-spacing: 0.2px; }
+.btn {
+  background: white; border: 1px solid #d7e6ff; color: #0b1220;
+  padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.btn:hover { background: #f7fbff; }
+
+#camera {
+  width: 100%; height: 100%;
+  perspective: 1200px; transform-style: preserve-3d;
+}
+
+.scene {
+  position: absolute; inset: 0; display: grid; place-items: center;
+}
+
+.backdrop {
+  position: absolute; inset: 0;
+  background: radial-gradient(1200px 600px at 75% 20%, rgba(255,255,255,0.9), rgba(255,255,255,0.5) 40%, rgba(255,255,255,0) 70%),
+              linear-gradient(180deg, #dff1ff, #eff7ff 40%, #f5fbff);
+  overflow: hidden;
+}
+.sun-shaft { position: absolute; top: -10%; bottom: -10%; width: 18%; background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0)); filter: blur(2px); transform: skewX(-8deg); }
+.sun-shaft.s1 { left: 10%; }
+.sun-shaft.s2 { left: 36%; }
+.sun-shaft.s3 { left: 62%; }
+
+.trees { position: absolute; inset: 0; pointer-events: none; opacity: 0.65; }
+.tree { position: absolute; bottom: 0; width: 160px; height: 220px; background: linear-gradient(180deg, #a6d9b8, #78c49e 40%, #4fa27d); clip-path: polygon(50% 0, 70% 20%, 60% 20%, 80% 40%, 66% 40%, 85% 60%, 0 60%, 18% 40%, 8% 40%, 26% 20%, 16% 20%); filter: blur(0.5px); mix-blend-mode: multiply; }
+.tree.t1 { left: 8%; height: 210px; width: 140px; }
+.tree.t2 { left: 28%; height: 240px; }
+.tree.t3 { left: 58%; height: 230px; width: 150px; }
+.tree.t4 { left: 78%; height: 200px; width: 120px; }
+
+.stage { width: min(960px, 96vw); aspect-ratio: 16 / 9; position: relative; display: grid; place-items: center; }
+.rig { width: 100%; height: 100%; overflow: visible; }
+
+/* Treadmill belt motion */
+@keyframes beltMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+
+/* Running cycle for legs and arms */
+@keyframes swingForward { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-16deg); } }
+@keyframes swingBackward { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(16deg); } }
+@keyframes ponySway { 0%, 100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(2px,2px) rotate(-4deg); } }
+
+/* Camera orbit/pan */
+@keyframes cameraOrbit {
+  0% { transform: rotateX(0deg) rotateY(0deg) translateZ(0); }
+  20% { transform: rotateX(2deg) rotateY(-12deg) translateZ(0); }
+  40% { transform: rotateX(4deg) rotateY(8deg) translateZ(0); }
+  60% { transform: rotateX(6deg) rotateY(14deg) translateZ(0); }
+  80% { transform: rotateX(8deg) rotateY(0deg) translateZ(60px) scale(1.06); }
+  100% { transform: rotateX(0deg) rotateY(0deg) translateZ(0) scale(1); }
+}
+
+/* Breathing subtle scale */
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
+
+/* Close-up push-in */
+@keyframes closeup {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(0,-12px,0) scale(1.25); }
+}
+
+/* Slowdown belt */
+@keyframes beltSlow {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-8px); }
+}
+
+/* States controlled by JS timeline */
+.camera-orbit #camera { animation: cameraOrbit 14s ease-in-out forwards; }
+.running #beltTicks { animation: beltMove var(--belt-speed, 0.5s) linear infinite; }
+.running #ponytail { animation: ponySway 0.5s ease-in-out infinite; transform-origin: 48px 20px; }
+.running #legFront { transform-origin: 0px 0px; animation: swingForward var(--step-speed, 0.6s) ease-in-out infinite; }
+.running #legBack { transform-origin: 0px 0px; animation: swingBackward var(--step-speed, 0.6s) ease-in-out infinite; }
+.running #armRight { transform-origin: 0px 0px; animation: swingBackward var(--step-speed, 0.6s) ease-in-out infinite; }
+.running #armLeft { transform-origin: 20px 8px; animation: swingForward var(--step-speed, 0.6s) ease-in-out infinite; }
+
+.adjust-hoodie #stringLeft { transform: translateY(2px); }
+.adjust-hoodie #stringRight { transform: translateY(3px); }
+
+.brush-hair #armRight { animation: none; transform: translate(50px,20px) rotate(-30deg) scale(1.02); }
+.brush-hair #ponytail { animation-duration: 0.4s; }
+
+.check-watch #armLeft { animation: none; transform: translate(10px,30px) rotate(-40deg); }
+
+.breathe #body { animation: breathe 2.2s ease-in-out infinite; transform-origin: 36px 12px; }
+
+.close-up .stage { animation: closeup 1.6s ease forwards; }
+
+.slowdown.running #beltTicks { animation: beltSlow 1.4s linear infinite; }
+
+/* Basic responsive */
+@media (max-width: 720px) {
+  .title { font-size: 14px; }
+  .btn { font-size: 14px; padding: 6px 10px; }
+}

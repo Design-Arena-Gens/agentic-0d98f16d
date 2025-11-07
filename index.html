@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogging in Nature-Themed Gym</title>
+  <meta name="description" content="Cute and confident runner on a treadmill in a bright nature-themed gym with a cinematic camera animation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" aria-label="Nature themed gym jogging scene">
+    <div class="hud">
+      <div class="title">Nature Run</div>
+      <button id="replayBtn" class="btn" aria-label="Replay animation">Replay</button>
+    </div>
+
+    <!-- Camera wrapper to simulate orbiting around the character -->
+    <div id="camera">
+      <!-- Scene background: soft light through forest-like windows -->
+      <div class="scene">
+        <div class="backdrop">
+          <div class="sun-shaft s1"></div>
+          <div class="sun-shaft s2"></div>
+          <div class="sun-shaft s3"></div>
+          <div class="trees">
+            <div class="tree t1"></div>
+            <div class="tree t2"></div>
+            <div class="tree t3"></div>
+            <div class="tree t4"></div>
+          </div>
+        </div>
+
+        <!-- Treadmill and character as SVG for crisp vector animation -->
+        <div class="stage">
+          <svg class="rig" viewBox="0 0 600 360" role="img" aria-label="Runner on treadmill">
+            <!-- Treadmill base -->
+            <g id="treadmill" transform="translate(60,220)">
+              <rect x="0" y="40" width="480" height="28" rx="14" fill="#2b2f3a"/>
+              <rect x="12" y="0" width="456" height="44" rx="10" fill="#1f2330"/>
+              <g id="belt" transform="translate(18,6)">
+                <rect x="0" y="0" width="440" height="32" rx="6" fill="#11151f"/>
+                <g id="beltTicks"></g>
+              </g>
+              <g id="handle" transform="translate(400,-40)">
+                <rect x="-16" y="0" width="12" height="80" rx="6" fill="#3b4150"/>
+                <rect x="-80" y="-8" width="100" height="12" rx="6" fill="#3b4150"/>
+              </g>
+            </g>
+
+            <!-- Character group -->
+            <g id="runner" transform="translate(260,190)">
+              <!-- Shadow -->
+              <ellipse cx="40" cy="80" rx="38" ry="10" fill="rgba(0,0,0,0.18)"/>
+
+              <!-- Ponytail -->
+              <path id="ponytail" d="M50 18 C 60 10, 72 6, 78 18 C 70 22, 60 28, 50 28 Z" fill="#2b2b30"/>
+
+              <!-- Head -->
+              <g id="head" transform="translate(28,10)">
+                <circle cx="14" cy="14" r="14" fill="#ffd7c2"/>
+                <circle cx="9.5" cy="14" r="2.2" fill="#4b4b55"/>
+                <circle cx="18.5" cy="14" r="2.2" fill="#4b4b55"/>
+                <path d="M8 20 Q14 23 20 20" stroke="#e58aa3" stroke-width="2" fill="none"/>
+                <!-- Hair fringe -->
+                <path d="M0 8 C 6 2, 20 2, 28 8 L 28 0 L 0 0 Z" fill="#2b2b30"/>
+                <!-- Ear -->
+                <circle cx="28" cy="16" r="3" fill="#f7c7b0"/>
+              </g>
+
+              <!-- Torso / hoodie -->
+              <g id="body" transform="translate(20,30)">
+                <path d="M10 0 Q35 0 45 12 L48 46 Q26 56 4 46 L6 12 Q10 4 10 0 Z" fill="#6aa0ff"/>
+                <!-- Hoodie strings -->
+                <path id="stringLeft" d="M18 10 L18 22" stroke="#e8f0ff" stroke-width="2"/>
+                <path id="stringRight" d="M34 10 L34 22" stroke="#e8f0ff" stroke-width="2"/>
+              </g>
+
+              <!-- Smartwatch arm (left) -->
+              <g id="armLeft" transform="translate(18,42)">
+                <path d="M0 8 Q-20 12 -30 0" stroke="#ffd7c2" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <rect x="-18" y="2" width="10" height="8" rx="3" fill="#2b2f3a"/>
+                <rect x="-17" y="3" width="8" height="6" rx="2" fill="#9be8ff"/>
+              </g>
+
+              <!-- Right arm -->
+              <g id="armRight" transform="translate(56,42)">
+                <path d="M0 8 Q20 12 30 0" stroke="#ffd7c2" stroke-width="10" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Legs -->
+              <g id="legBack" transform="translate(34,70)">
+                <path d="M0 0 Q-6 18 -4 36" stroke="#404656" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <path d="M-4 36 Q-2 50 4 54" stroke="#404656" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <path d="M0 54 L18 54" stroke="#2b2f3a" stroke-width="8" stroke-linecap="round"/>
+              </g>
+              <g id="legFront" transform="translate(46,70)">
+                <path d="M0 0 Q6 18 4 36" stroke="#50586b" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <path d="M4 36 Q2 50 -4 54" stroke="#50586b" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <path d="M0 54 L18 54" stroke="#2b2f3a" stroke-width="8" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
